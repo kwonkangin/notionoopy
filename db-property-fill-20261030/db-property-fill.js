@@ -147,9 +147,10 @@
     const rm = data?.props?.pageProps?.recordMap;
     if (!rm?.block) return null;
 
-    const seg = location.pathname.split('/').filter(Boolean).pop() || '';
-    const pageId = toUUID(seg);
-    const page = rm.block[pageId]?.value || rm.block[seg]?.value;
+    const pp = (() => { try { return JSON.parse(document.getElementById('__NEXT_DATA__').textContent).props.pageProps || {}; } catch (e) { return {}; } })();
+const seg = location.pathname.split('/').filter(Boolean).pop() || '';
+const pageId = pp.pageID || toUUID(seg);
+const page = rm.block[pageId]?.value || rm.block[toUUID(seg)]?.value || rm.block[seg]?.value;
     if (!page) return null;
 
     const schema = rm.collection?.[page.parent_id]?.value?.schema || {};
